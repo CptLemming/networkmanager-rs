@@ -125,7 +125,7 @@ fn main() -> Result<(), Error> {
     - [ ] VXLAN
     - [ ] WifiP2P
     - [ ] WiMax
-    - [ ] Wireguard
+    - [x] Wireguard
     - [ ] Wpan
   - Configs
     - [x] IP4
