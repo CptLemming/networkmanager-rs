@@ -1,4 +1,4 @@
-use networkmanager::devices::{Any, Bluetooth, Device, Wired, Wireless};
+use networkmanager::devices::{Any, Bluetooth, Device, Wired, Wireguard, Wireless};
 use networkmanager::{Error, NetworkManager};
 
 use dbus::blocking::Connection;
@@ -31,6 +31,10 @@ fn main() -> Result<(), Error> {
                 println!("Name: {:?}", x.name()?);
                 println!("Capabilities: {:?}", &x.bt_capabilities()?);
                 println!("Address: {}", Bluetooth::hw_address(&x)?);
+            }
+            Device::Wireguard(x) => {
+                println!("Name: {:?}", x.interface()?);
+                println!("Port: {:?}", x.listen_port()?);
             }
             _ => {}
         }

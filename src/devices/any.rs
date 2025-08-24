@@ -5,7 +5,7 @@ use super::IpVlanDevice;
 use super::{
     AdslDevice, BluetoothDevice, BondDevice, BridgeDevice, DummyDevice, EthernetDevice,
     GenericDevice, InfinibandDevice, IpTunnelDevice, LoopbackDevice, LowpanDevice, MacsecDevice,
-    MacvlanDevice, ModemDevice, VethDevice, WiFiDevice,
+    MacvlanDevice, ModemDevice, VethDevice, WiFiDevice, WireguardDevice,
 };
 use crate::configs::{Dhcp4Config, Dhcp6Config, Ip4Config, Ip6Config};
 use crate::connection::Connection;
@@ -260,6 +260,7 @@ impl_any!(ModemDevice<'a>, 'a);
 impl_any!(DummyDevice<'a>, 'a);
 impl_any!(EthernetDevice<'a>, 'a);
 impl_any!(GenericDevice<'a>, 'a);
+impl_any!(WireguardDevice<'a>, 'a);
 #[cfg(feature = "v1_46")]
 impl_any!(HsrDevice<'a>, 'a);
 #[cfg(feature = "v1_52")]

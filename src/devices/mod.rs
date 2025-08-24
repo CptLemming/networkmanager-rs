@@ -17,6 +17,7 @@ mod macvlan;
 mod modem;
 mod veth;
 mod wired;
+mod wireguard;
 mod wireless;
 
 pub use self::adsl::Adsl;
@@ -38,6 +39,7 @@ pub use self::macvlan::Macvlan;
 pub use self::modem::Modem;
 pub use self::veth::Veth;
 pub use self::wired::Wired;
+pub use self::wireguard::Wireguard;
 pub use self::wireless::Wireless;
 use crate::dbus_api::DBusAccessor;
 use crate::errors::Error;
@@ -66,6 +68,7 @@ pub enum Device<'a> {
     Generic(GenericDevice<'a>),
     Bridge(BridgeDevice<'a>),
     Veth(VethDevice<'a>),
+    Wireguard(WireguardDevice<'a>),
     UnsupportedDevice,
 }
 
@@ -143,6 +146,10 @@ pub struct VethDevice<'a> {
     dbus_accessor: DBusAccessor<'a>,
 }
 
+pub struct WireguardDevice<'a> {
+    dbus_accessor: DBusAccessor<'a>,
+}
+
 impl<'a> Device<'a> {
     pub(crate) fn new(dbus_accessor: DBusAccessor<'a>) -> Result<Self, Error> {
         let dev_type = dbus_accessor.create_proxy().device_type()?;
@@ -170,6 +177,7 @@ impl<'a> Device<'a> {
                 DeviceType::Macvlan => Ok(Device::Macvlan(MacvlanDevice { dbus_accessor })),
                 DeviceType::Modem => Ok(Device::Modem(ModemDevice { dbus_accessor })),
                 DeviceType::Veth => Ok(Device::Veth(VethDevice { dbus_accessor })),
+                DeviceType::Wireguard => Ok(Device::Wireguard(WireguardDevice { dbus_accessor })),
                 _ => Ok(Device::UnsupportedDevice),
             },
             None => Err(Error::UnsupportedType),
